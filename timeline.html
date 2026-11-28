@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>25th November 2026 - Havering Timeline</title>
+  <title>28th November 2026 - Havering Timeline</title>
 
     <!-- Bootstrap + Icons -->
     <link
@@ -30,13 +30,25 @@
 
     <!-- External CSS -->
     <link rel="stylesheet" href="css/cream.css" id="timeline-theme" />
-    <link rel="icon" href="images/tardis.png" type="image/png" />
+        <link rel="icon" href="images/tardis.png" type="image/png" />
   </head>
 
   <body class="timeline-page">
     <!--Navigation bar-->
     <div id="nav-placeholder"></div>
-    <script defer src="js/navbar.js"></script>
+      <!---
+    <script>
+ fetch("navbar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("nav-placeholder").innerHTML = data;
+        })
+        .catch((error) => {
+          console.error("Error loading the navigation:", error);
+        });
+    </script>
+  -->
+      <script defer src="js/navbar.js"></script>
     <!--End of Navigation bar-->
 
     <!-- =========================
@@ -3231,7 +3243,7 @@
               </div>
               <br />
               <div class="link-container">
-                <!--  
+                <!--
               <a href="https://videos.files.wordpress.com/tkDiVgeY/peterthepainterupminster-romford-tramp_mp4_dvd.mp4/"
                 class="center-text">
                 Aquarius - Interview with Peter Blundell
@@ -3263,6 +3275,7 @@
                   alt="Rainham War Memorial"
                 />
                 <figcaption>Rainham War Memorial</figcaption>
+                 <div class="copyright-text">© Havering Local Studies Library</div>
               </figure>
             </div>
           </div>
