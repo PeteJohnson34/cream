@@ -26,6 +26,11 @@ body {
 
 .slide-container {
   backdrop-filter: none;
+  height: 60px;
+  width: 80%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
 }
 
 /* =========================================================
@@ -866,12 +871,12 @@ figcaption {
   object-fit: contain;
 }
 
-/* Keep a fixed-size carousel frame anchored 133px above the viewport bottom. */
+/* Keep a fixed-size carousel frame anchored 333px above the viewport bottom. */
 .carousel {
   position: fixed;
   left: 50%;
-  /* Fixed-screen comment: the carousel is 1100 x 600px and anchored 132px above the 1080px bottom. */
-  bottom: 132px;
+  /* Fixed-screen comment: the carousel is 1100 x 600px and anchored 333px above the 1080px bottom. */
+  bottom: 333px; /*Moves the slide image up the screen to make room for the footer */
   transform: translateX(-50%);
   z-index: 10;
   width: 1100px;
