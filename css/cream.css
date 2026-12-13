@@ -836,6 +836,175 @@ figcaption {
   box-shadow: 0 0 0 3px #fff;
 }
 
+
+
+/*--Carousel setting START --*/
+.carousel-item {
+  height: 100%;
+}
+
+/* Give the caption and image separate rows so varying image sizes cannot
+   change the carousel frame or push its indicators and controls. */
+.carousel-item.active,
+.carousel-item-next,
+.carousel-item-prev {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.carousel-item img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* Keep a fixed-size carousel frame anchored 133px above the viewport bottom. */
+.carousel {
+  position: fixed;
+  left: 50%;
+  /* Fixed-screen comment: the carousel is 1100 x 600px and anchored 132px above the 1080px bottom. */
+  bottom: 132px;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 1100px;
+  height: 600px;
+  box-sizing: border-box;
+  padding: 0.5rem 0.5rem 0;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(29, 36, 48, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 18px 45px rgba(94, 16, 32, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto 2.5rem;
+  column-gap: 1rem;
+}
+
+/* Constrain slide content to the fixed-height frame's first grid row. */
+.carousel-inner {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Anchor indicators and navigation controls in fixed rows below the slides. */
+.carousel-indicators {
+  position: static;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0.5rem 15% 0;
+}
+
+.carousel-indicators [data-bs-target] {
+  /* Match Bootstrap's target selector so the custom indicator color wins. */
+  background-color: #5e1020;
+}
+
+/* Keep the controls directly below the indicators and recolor their chevrons. */
+.carousel-control-prev,
+.carousel-control-next {
+  position: static;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: #5e1020;
+  opacity: 1;
+  grid-row: 3;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-prev:focus,
+.carousel-control-next:hover,
+.carousel-control-next:focus {
+  color: #5e1020;
+  opacity: 1;
+}
+
+.carousel-control-prev {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.carousel-control-next {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-image: none;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+
+.carousel-control-prev-icon {
+  transform: rotate(-135deg);
+}
+
+.carousel-control-next-icon {
+  transform: rotate(45deg);
+}
+.slide-caption {
+  font-size: 1.2rem;
+  color: #000000;
+  margin: 0.8rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    90deg,
+    rgba(127, 22, 41, 0.08),
+    rgba(181, 74, 58, 0.12)
+  );
+  border-left: 4px solid #5e1020; /*--Left border on caption box --*/
+  border-radius: 10px;
+  text-align: center;
+}
+
+
+.slidefooter {
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  z-index: 1000;
+  margin: 0;
+}
+
+.slidefooter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  /* The outer footer is sized to the active image; don't scale it down again. */
+  width: 100%;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.72);
+  border: 4px solid #5e1020;
+  border-radius: 9px;
+  padding: 0.5rem;
+}
+
+.slidefooter-main {
+  width: 100%;
+  text-align: center;
+}
+
+.slidefooter p {
+  margin: 0;
+  line-height: 40px;
+}
+/*--Carousel setting END --*/
+
+
 @media (max-width: 768px) {
   .timeline-page .sidebar {
     width: 200px;
