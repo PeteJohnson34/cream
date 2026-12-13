@@ -33,6 +33,26 @@ body {
   display: flex;
 }
 
+.industry-slide-container {
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 15px;
+}
+
+.industry-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.industry-heading > h1,
+.industry-heading > p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
 /* =========================================================
    Utility Text
    ========================================================= */
@@ -980,7 +1000,7 @@ figcaption {
   display: flex;
   justify-content: center;
   position: fixed;
-  bottom: 0;
+  bottom:0;
   left: 50%;
   transform: translateX(-50%);
   width: 70%;
