@@ -24,6 +24,10 @@ body {
   backdrop-filter: blur(2px);
 }
 
+.slide-container {
+  backdrop-filter: none;
+}
+
 /* =========================================================
    Utility Text
    ========================================================= */

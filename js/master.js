@@ -761,3 +761,70 @@ document.addEventListener("DOMContentLoaded", function () {
   btnDown.addEventListener("pointerdown", () => startScroll(1)); // 2026-04-03
   document.addEventListener("pointerup", stopScroll); // 2026-04-03
 });
+
+
+// =========================
+//Slide show get text from text file
+// and insert into caption - start
+// =========================
+
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll(".slide-caption[data-textfile]")
+    .forEach((caption) => {
+      fetch(caption.dataset.textfile)
+        .then((response) => response.text())
+        .then((text) => {
+          caption.textContent = text;
+        })
+        .catch(() => {
+          caption.textContent = "";
+        });
+    });
+});
+
+// =========================
+//Slide show get text from text file
+//  and insert into caption - end
+// =========================
+
+// =========================
+//Slide-footer resize to match image width - start (0.88)
+// =========================
+
+function resizeFooter() {
+  const img = document.querySelector(".carousel-item.active img");
+  const footer = document.querySelector(".slidefooter");
+
+  if (!img || !footer) return;
+
+  if (!img.complete) {
+    img.addEventListener("load", resizeFooter, { once: true });
+    return;
+  }
+
+  if (img.offsetWidth > 0) {
+    footer.style.width = img.offsetWidth * 0.88 + "px";
+  }
+}
+
+window.addEventListener("load", resizeFooter);
+
+// The shared footer is fetched asynchronously, so load may fire before it exists.
+const slidefooterPlaceholder = document.getElementById("slidefooter-placeholder");
+if (slidefooterPlaceholder) {
+  const slidefooterObserver = new MutationObserver(() => {
+    if (slidefooterPlaceholder.querySelector(".slidefooter")) {
+      resizeFooter();
+      slidefooterObserver.disconnect();
+    }
+  });
+  slidefooterObserver.observe(slidefooterPlaceholder, {
+    childList: true,
+    subtree: true,
+  });
+}
+
+// =========================
+//Slide-footer resize to match image width  - end
+// =========================
