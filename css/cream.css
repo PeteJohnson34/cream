@@ -33,21 +33,21 @@ body {
   display: flex;
 }
 
-.industry-slide-container {
+.copyright-slide-container {
   height: auto;
   flex-direction: column;
   align-items: stretch;
   padding: 15px;
 }
 
-.industry-heading {
+.copyright-heading {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.industry-heading > h1,
-.industry-heading > p {
+.copyright-heading > h1,
+.copyright-heading > p {
   width: 100%;
   margin: 0;
   text-align: center;
